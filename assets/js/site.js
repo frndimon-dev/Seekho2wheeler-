@@ -107,14 +107,23 @@
   });
 })();
 
-/* Month-end offer (owner, 25 Nov 2026): floating "Offer" pill bottom-left; tap opens the poster.
-   Shows only from FROM to TO (India date), never on /book/ or /app/. To end early, set TO to an earlier date. */
+/* Offers (owner): floating "Offer" pill bottom-left; tap opens the poster.
+   Each offer shows only from FROM to TO (India date), never on /book/ or /app/. The first offer whose dates
+   include today is shown; none after the last TO. To end one early, set its TO to an earlier date.
+   Month End Offer 25-30 Nov 2026; New Month Offer 1-5 Dec 2026 (owner approved 29 Nov 2026). */
 (function () {
-  var O = { id: 'monthend-2026-11', from: '2026-11-25', to: '2026-11-30', poster: '/assets/img/offers/s2w-monthend-nov2026.jpg?v=1' };
+  var OFFERS = [
+    { id: 'monthend-2026-11', from: '2026-11-25', to: '2026-11-30', poster: '/assets/img/offers/s2w-monthend-nov2026.jpg?v=1',
+      name: 'Month End Offer', pill: 'Month end · till 30 Nov', valid: 'till 30 November', validLong: 'valid till 30th November' },
+    { id: 'newmonth-2026-12', from: '2026-12-01', to: '2026-12-05', poster: '/assets/img/offers/s2w-newmonth-dec2026.jpg?v=1',
+      name: 'New Month Offer', pill: 'New Month · till 5 Dec', valid: '1 to 5 December', validLong: 'valid 1st to 5th December' }
+  ];
   var p = location.pathname;
   if (p.indexOf('/book') === 0 || p.indexOf('/app') === 0) return;
   var today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
-  if (today < O.from || today > O.to) return;
+  var O = null;
+  for (var i = 0; i < OFFERS.length; i++) if (today >= OFFERS[i].from && today <= OFFERS[i].to) { O = OFFERS[i]; break; }
+  if (!O) return;
   function st(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
   var css = '.ofr{position:fixed;left:14px;bottom:14px;z-index:65;font-family:inherit}' +
     '.ofr-pill{display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:#e5254d;color:#fff;border-radius:999px;padding:11px 16px 11px 13px;font:800 15px/1.15 inherit;text-align:left;box-shadow:0 10px 28px rgba(229,37,77,.45),0 0 0 3px #fff;animation:ofr-in .5s cubic-bezier(.2,.8,.2,1) both}' +
@@ -131,9 +140,9 @@
     '@keyframes ofr-fade{from{opacity:0}}@keyframes ofr-pop{from{transform:translateY(12px) scale(.96);opacity:0}}' +
     '@media (prefers-reduced-motion:reduce){.ofr-pill,.ofr-bg,.ofr-card,.ofr-dot:after{animation:none}}';
   var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
-  var wa = 'https://wa.me/919748481630?text=' + encodeURIComponent('Hi Seekho 2 Wheeler, I want the Month End Offer (₹3000 instead of ₹4000). Please share the details.');
+  var wa = 'https://wa.me/919748481630?text=' + encodeURIComponent('Hi Seekho 2 Wheeler, I want the ' + O.name + ' (₹3000 instead of ₹4000). Please share the details.');
   var root = document.createElement('div'); root.className = 'ofr';
-  root.innerHTML = '<button class="ofr-pill" type="button" aria-haspopup="dialog"><span class="ofr-dot" aria-hidden="true"></span><span><b>OFFER · Flat ₹1000 off</b><small>Month end · till 30 Nov</small></span></button>' +
+  root.innerHTML = '<button class="ofr-pill" type="button" aria-haspopup="dialog"><span class="ofr-dot" aria-hidden="true"></span><span><b>OFFER · Flat ₹1000 off</b><small>' + O.pill + '</small></span></button>' +
     '<button class="ofr-x" type="button" aria-label="Hide offer">×</button>';
   document.body.appendChild(root);
   var bg = null;
@@ -141,8 +150,8 @@
   function open() {
     st('ofr-seen:' + O.id, '1');
     bg = document.createElement('div'); bg.className = 'ofr-bg';
-    bg.innerHTML = '<div class="ofr-card" role="dialog" aria-modal="true" aria-label="Month End Offer: flat ₹1000 off, ₹4000 now ₹3000, till 30 November">' +
-      '<button class="ofr-close" type="button" aria-label="Close">×</button><img src="' + O.poster + '" alt="Seekho 2 Wheeler Month End Offer: flat ₹1000 off on scooty and bike training, ₹4000 now ₹3000, valid till 30th November" width="1080" height="1350">' +
+    bg.innerHTML = '<div class="ofr-card" role="dialog" aria-modal="true" aria-label="' + O.name + ': flat ₹1000 off, ₹4000 now ₹3000, ' + O.valid + '">' +
+      '<button class="ofr-close" type="button" aria-label="Close">×</button><img src="' + O.poster + '" alt="Seekho 2 Wheeler ' + O.name + ': flat ₹1000 off on scooty and bike training, ₹4000 now ₹3000, ' + O.validLong + '" width="1080" height="1350">' +
       '<div class="ofr-acts"><a class="ofr-wa" href="' + wa + '" target="_blank" rel="noopener">Claim on WhatsApp</a><a class="ofr-call" href="tel:+919748481630">Call 97484 81630</a></div></div>';
     bg.addEventListener('click', function (e) { if (e.target === bg || e.target.className === 'ofr-close') close(); });
     document.body.appendChild(bg);
