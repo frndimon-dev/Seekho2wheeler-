@@ -1070,3 +1070,6 @@ section{overflow:hidden}
 .stats.go .stat:nth-child(2) .sv{animation-delay:.15s}.stats.go .stat:nth-child(3) .sv{animation-delay:.3s}.stats.go .stat:nth-child(4) .sv{animation-delay:.45s}
 .stats.go .st5{animation:stars .8s .4s steps(5,end) both}
 }
+
+/* fee note: "for 10 classes" next to ₹2,500 (owner, 10 Dec 2026) */
+.cmp-r .pr small,.mc-p small{font-size:11px;font-weight:500;opacity:.85;white-space:nowrap}
