@@ -111,7 +111,7 @@
    Each offer shows only from FROM to TO (India date), never on /book/ or /app/. The first offer whose dates
    include today is shown; none after the last TO. To end one early, set its TO to an earlier date.
    Month End Offer 25-30 Nov 2026; New Month Offer 1-5 Dec 2026 (owner approved 29 Nov 2026);
-   Christmas Offer 22-25 Dec 2026 (owner 22 Dec 2026). */
+   Christmas Offer 22-25 Dec 2026 (owner 22 Dec 2026); Year Ending Offer 26-31 Dec 2026. */
 (function () {
   var OFFERS = [
     { id: 'monthend-2026-11', from: '2026-11-25', to: '2026-11-30', poster: '/assets/img/offers/s2w-monthend-nov2026.jpg?v=1',
@@ -119,7 +119,9 @@
     { id: 'newmonth-2026-12', from: '2026-12-01', to: '2026-12-05', poster: '/assets/img/offers/s2w-newmonth-dec2026.jpg?v=1',
       name: 'New Month Offer', pill: 'New Month · till 5 Dec', valid: '1 to 5 December', validLong: 'valid 1st to 5th December' },
     { id: 'christmas-2026-12', from: '2026-12-22', to: '2026-12-25', poster: '/assets/img/offers/s2w-christmas-dec2026.jpg?v=1',
-      name: 'Christmas Offer', pill: 'Christmas · till 25 Dec', valid: 'till 25 December', validLong: 'valid till 25th December' }
+      name: 'Christmas Offer', pill: 'Christmas · till 25 Dec', valid: 'till 25 December', validLong: 'valid till 25th December' },
+    { id: 'yearend-2026-12', from: '2026-12-26', to: '2026-12-31', poster: '/assets/img/offers/s2w-yearend-dec2026.jpg?v=1',
+      name: 'Year Ending Offer', pill: 'Year ending · till 31 Dec', valid: 'till 31 December', validLong: 'valid till 31st December' }
   ];
   var p = location.pathname;
   if (p.indexOf('/book') === 0 || p.indexOf('/app') === 0) return;
